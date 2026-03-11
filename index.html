@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hadi 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #1b1b1b, #333333);
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    font-size: 8vw;
+    font-weight: bold;
+    color: #00ffc3;
+    margin: 20px 10px;
+    text-align: center;
+  }
+
+  .game-area {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    border: 2px solid #00ffc3;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+
+  .icon {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #00ffc3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    font-size: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .note {
+    display: none;
+    text-align: center;
+    font-size: 5vw;
+    color: #fffa65;
+    padding: 10px;
+    border: 2px solid #fffa65;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.7);
+    max-width: 90%;
+    margin-top: 20px;
+  }
+
+  .instructions {
+    text-align: center;
+    font-size: 4vw;
+    color: #aaa;
+    margin-bottom: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<header>Happy Birthday Hadi 🎂💪</header>
+
+<div class="instructions">Try to click the floating icon! It moves away… but after 3 tries, it stays! 🕹️</div>
+
+<div class="game-area" id="gameArea">
+  <div class="icon" id="floatingIcon">🎁</div>
+</div>
+
+<div class="note" id="note">Hadi tu mera bhai he dost hi pagal meri baaton ka bura na mana kr ok ❤️</div>
+
+<script>
+const icon = document.getElementById('floatingIcon');
+const gameArea = document.getElementById('gameArea');
+const note = document.getElementById('note');
+
+let clickCount = 0;
+
+// Function to move icon to random position
+function moveIcon() {
+  const areaWidth = gameArea.clientWidth - icon.clientWidth;
+  const areaHeight = gameArea.clientHeight - icon.clientHeight;
+  const x = Math.random() * areaWidth;
+  const y = Math.random() * areaHeight;
+  icon.style.left = x + 'px';
+  icon.style.top = y + 'px';
+}
+
+// Random initial position
+moveIcon();
+
+icon.addEventListener('click', () => {
+  clickCount++;
+  if (clickCount < 3) {
+    moveIcon();
+  } else {
+    // After 3 clicks, icon stays
+    note.style.display = 'block';
+    icon.style.background = '#fffa65';
+    icon.style.color = '#1b1b1b';
+    icon.style.cursor = 'default';
+  }
+});
+
+// Optional: floating animation for fun
+function floatingMovement() {
+  const maxX = gameArea.clientWidth - icon.clientWidth;
+  const maxY = gameArea.clientHeight - icon.clientHeight;
+  let dx = (Math.random() - 0.5) * 4;
+  let dy = (Math.random() - 0.5) * 4;
+  let posX = parseFloat(icon.style.left) || 0;
+  let posY = parseFloat(icon.style.top) || 0;
+
+  function animate() {
+    if (clickCount >= 3) return; // stop moving after 3 clicks
+    posX += dx;
+    posY += dy;
+
+    if (posX < 0 || posX > maxX) dx = -dx;
+    if (posY < 0 || posY > maxY) dy = -dy;
+
+    icon.style.left = Math.min(Math.max(posX,0), maxX) + 'px';
+    icon.style.top = Math.min(Math.max(posY,0), maxY) + 'px';
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+floatingMovement();
+</script>
+
+</body>
+</html>
